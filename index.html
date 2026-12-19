@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FDS Peradeniya · BDS Sem 1 Hub (DS1101–DS1107)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: { 600: '#0f766e', 700: '#115e59' }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="h-full bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased">
+  <div class="min-h-full flex flex-col">
+    <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal-700 text-white font-bold text-sm">DS</span>
+          <div class="truncate">
+            <h1 class="text-sm sm:text-base font-semibold truncate">FDS Peradeniya · BDS Sem 1</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400 truncate">DS1101 Blood &amp; Circulation Focus</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btnExport" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">Export JSON</button>
+          <label class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+            Import JSON
+            <input id="inputImport" type="file" accept="application/json" class="hidden" />
+          </label>
+          <button id="btnTheme" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle theme">Theme</button>
+          <button id="btnReset" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-rose-300 text-rose-700 dark:border-rose-800 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/50">Reset</button>
+        </div>
+      </div>
+      <nav id="navTabs" class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-1 overflow-x-auto border-t border-slate-100 dark:border-slate-800/80" aria-label="Primary sections">
+        <button data-tab="dashboard" class="nav-tab active">Dashboard</button>
+        <button data-tab="timetable" class="nav-tab">Timetable &amp; Flow</button>
+        <button data-tab="modules" class="nav-tab">Modules (DS1101–DS1107)</button>
+        <button data-tab="resources" class="nav-tab">Textbooks &amp; Books</button>
+        <button data-tab="practice" class="nav-tab">Practice Lab</button>
+        <button data-tab="calculator" class="nav-tab">Weightage &amp; Notes</button>
+      </nav>
+    </header>
+
+    <main id="appRoot" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6"></main>
+
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
+      Faculty of Dental Sciences, University of Peradeniya · Local-first study hub (Textbooks Drive links only)
+    </footer>
+  </div>
+
+  <!-- Slot Editor Modal -->
+  <dialog id="slotModal" class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 p-0 max-w-md w-full backdrop:bg-slate-950/60">
+    <form id="slotForm" method="dialog" class="p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-semibold">Edit Timetable Slot</h2>
+        <button type="button" id="closeSlotModal" class="text-slate-400 hover:text-slate-200 text-lg leading-none">&times;</button>
+      </div>
+      <input type="hidden" id="slotDay" />
+      <input type="hidden" id="slotIndex" />
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-medium mb-1">Time</label>
+          <input id="slotTime" type="text" required class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-1.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium mb-1">Course</label>
+          <select id="slotCourse" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-sm"></select>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-medium mb-1">Type</label>
+        <select id="slotType" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-sm">
+          <option value="Lecture">Lecture</option>
+          <option value="Practical">Practical</option>
+          <option value="Assignment">Assignment</option>
+          <option value="Tutorial">Tutorial</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-medium mb-1">Topic / ILO</label>
+        <input id="slotTopic" type="text" required class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-1.5 text-sm" />
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" id="cancelSlotBtn" class="px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-slate-700">Cancel</button>
+        <button type="submit" class="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-teal-700 text-white hover:bg-teal-800">Save Slot</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

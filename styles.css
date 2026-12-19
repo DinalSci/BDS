@@ -1,0 +1,51 @@
+.nav-tab {
+  padding: 0.65rem 0.85rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  color: rgb(100 116 139);
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.nav-tab:hover {
+  color: rgb(15 118 110);
+}
+
+.nav-tab.active {
+  color: rgb(15 118 110);
+  border-bottom-color: rgb(15 118 110);
+}
+
+.dark .nav-tab.active {
+  color: rgb(45 212 191);
+  border-bottom-color: rgb(45 212 191);
+}
+
+.card {
+  border-radius: 0.875rem;
+  border: 1px solid rgb(226 232 240);
+  background-color: rgb(255 255 255);
+  padding: 1.15rem;
+}
+
+.dark .card {
+  border-color: rgb(30 41 59);
+  background-color: rgb(15 23 42);
+}
+
+.badge-ds1101 { background: #ccfbf1; color: #115e59; }
+.badge-ds1102 { background: #dbeafe; color: #1e40af; }
+.badge-ds1103 { background: #fef3c7; color: #92400e; }
+.badge-ds1104 { background: #f3e8ff; color: #6b21a8; }
+.badge-ds1105 { background: #ffe4e6; color: #9f1239; }
+.badge-ds1106 { background: #e2e8f0; color: #334155; }
+.badge-ds1107 { background: #dcfce7; color: #166534; }
+
+.dark .badge-ds1101 { background: rgba(20, 184, 166, 0.2); color: #5eead4; }
+.dark .badge-ds1102 { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+.dark .badge-ds1103 { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+.dark .badge-ds1104 { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
+.dark .badge-ds1105 { background: rgba(244, 63, 94, 0.2); color: #fda4af; }
+.dark .badge-ds1106 { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
+.dark .badge-ds1107 { background: rgba(34, 197, 94, 0.2); color: #86efac; }
